@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hk-deadline-cal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hong Kong Company Annual Return (Form NAR1) 42-Day Deadline, BRC Renewal & Profits Tax Calendar Generator with one-click .ics export (EN / HK TC).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
