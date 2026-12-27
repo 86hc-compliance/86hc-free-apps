@@ -1,21 +1,37 @@
 # 86HC Free Micro-Apps Suite (Antigravity Apps / Cloud Run Starter Tier)
 
-Eight standalone, zero-dependency Node.js web applications built for **Antigravity Apps** (`https://antigravity.google/docs/apps`) under Google Cloud Starter Tier (`--no-build`, `0.0.0.0:${PORT:-8080}`). Each app operates as an independent public utility with canonical attribution back to `86hc.com`.
+Nine standalone, zero-dependency Node.js web applications built for **Antigravity Apps** (`https://antigravity.google/docs/apps`) under Google Cloud Starter Tier (`--no-build`, `0.0.0.0:${PORT:-8080}`), paired with the companion portal hub [86hc-compliance/86hc-portal-hub](https://github.com/86hc-compliance/86hc-portal-hub). Each app operates as an independent public utility with canonical attribution back to `86hc.com`.
 
-> **Starter Tier Quota Note**: Personal Google AI Pro / Ultra Starter Tier accounts include up to **10 no-cost live apps** per project. These 8 apps leave 2 free slots open.
+> **Starter Tier Quota Note**: Personal Google AI Pro / Ultra Starter Tier accounts include up to **10 no-cost live apps** per project. These 9 standalone apps plus the unified portal hub (`hk-company-hub`) utilize all 10 free slots with 5 flagship `.cloud.run` custom domains.
 
-## App Catalog (8 Standalone Apps)
+## Live Public Deployments (10 Free Apps · 5 Flagship `.cloud.run` Domains)
 
-| # | Directory | Recommended `.cloud.run` Subdomain | Category & Core Capability | Languages |
+### Flagship Portals & Direct `.cloud.run` Domains
+
+| Portal / App | Live `.cloud.run` URL | Focus & Capabilities |
+| :--- | :--- | :--- |
+| **Global Company Operations Hub** (Single-Word Portal) | https://company.cloud.run | Global & HK company hub covering all 9 tools, 8 statutory guides, voting & B2B inquiries |
+| **HK Company Tools Hub** (Bilingual Portal + 8 Guides) | https://hk-company.cloud.run | Hong Kong company compliance hub, 8 statutory guides, B2B inquiry & tool voting |
+| **Global FinTech Tools Hub** (Host-Aware Portal) | https://fintech-tools.cloud.run | Cross-border payments, SWIFT MT103, Foreign TIN, Legal Tender & KYB hub |
+| **HK Corporate Registry 67-Year Atlas** | https://hk-registry-atlas.cloud.run | 1960–2026 YTD macro census, Top 50 buildings, 32 regulators, HKEX, Cap. 622 |
+| **1961 Hague Apostille & CAAO Checker** | https://apostille.cloud.run | 130 HCCH contracting parties + HK–Mainland China CAAO transfer stamp |
+
+- **Sitemaps**: https://company.cloud.run/sitemap.xml · https://hk-company.cloud.run/sitemap.xml · https://fintech-tools.cloud.run/sitemap.xml
+- **AI Index (`llms.txt`)**: https://company.cloud.run/llms.txt · https://hk-company.cloud.run/llms.txt · https://fintech-tools.cloud.run/llms.txt
+
+## App Catalog (9 Standalone Apps)
+
+| # | Directory | Live Short Link / Domain | Category & Core Capability | Languages |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | `apps/legal-tender-atlas/` | `legal-tender-atlas.cloud.run` | Open Data · Global Legal Tender & Cash-Limit Explorer + exact `BigInt` validator (`259` jurisdictions, `155` currencies, `3,435` rules, `46` G20/global policies · DOI `10.5281/zenodo.25626666`) | EN |
-| 2 | `apps/hk-registry-atlas/` | `hk-registry-atlas.cloud.run` | Open Data · Hong Kong Corporate Registry 67-Year Macro Atlas (`1960–2026 YTD`, Top 50 buildings, 32 regulators, HKEX, 12 banks, 9 Cap. 622 forms · DOI `10.5281/zenodo.23722562`) | EN / HK TC |
-| 3 | `apps/hk-compliance-calc/` | `hk-compliance-calc.cloud.run` | Compliance · 2026/27 HK Company Compliance Calculator (`NAR1` 5-tier fees, `BRC`, two-tiered Profits Tax, Stamp Duty, `NNC1` incorporation costs) | EN / HK TC |
-| 4 | `apps/hk-kyb-mcp-studio/` | `hk-kyb-mcp-studio.cloud.run` | Developer · Live browser playground for `com.86hc/hongkong-company` MCP (6 safe read-only tools + 4 discovery methods), 8-platform config generator, and roadmap | EN |
-| 5 | `apps/foreign-tin-checker/` | `foreign-tin-checker.cloud.run` | Industry Tool · Global Foreign TIN & W-8BEN-E Format Checker (`61` economies, real HK BRN vs CR trap, CN USCC mod-31, AU ABN mod-89, FR SIREN Luhn, offshore Line 9c exemptions) | EN |
-| 6 | `apps/hague-apostille-checker/` | `hague-apostille-checker.cloud.run` | Industry Tool · 1961 Hague Apostille Route & Legalisation Checker (HCCH `cid=41`, `130` parties, HK → Mainland China `CAAO` transfer stamp, Vietnam `2026-09-11`, Thailand pending `2027-02-28`) | EN / HK TC |
-| 7 | `apps/hk-cheque-writer/` | `hk-cheque-writer.cloud.run` | Industry Tool · Hong Kong Cheque Writer & Amount-in-Words Converter (EN banking words + HK `壹貳參肆` numerals, crossed `A/C Payee Only` preview, Cap. 19 date checks) | EN / HK TC |
-| 8 | `apps/swift-mt103-decoder/` | `swift-mt103-decoder.cloud.run` | Industry Tool · Local Browser SWIFT MT103 Field Decoder (`{121}`, `:32A:`, `:33B:`, `:59:`, `:71A:`), PI Wire Builder (35-char wrap), and HK FPS / CHATS / SWIFT Rail Selector | EN |
+| 1 | `legal-tender-atlas/` | https://fintech-tools.cloud.run/go/legal-tender | Open Data · Global Legal Tender & Cash-Limit Explorer + exact `BigInt` validator (`259` jurisdictions, `155` currencies, `3,435` rules, `46` G20/global policies · DOI `10.5281/zenodo.25626666`) | EN |
+| 2 | `hk-registry-atlas/` | https://hk-registry-atlas.cloud.run | Open Data · Hong Kong Corporate Registry 67-Year Macro Atlas (`1960–2026 YTD`, Top 50 buildings, 32 regulators, HKEX, 12 banks, 9 Cap. 622 forms · DOI `10.5281/zenodo.23722562`) | EN / HK TC |
+| 3 | `hk-compliance-calc/` | https://hk-company.cloud.run/go/hk-tax | Compliance · 2026/27 HK Company Compliance Calculator (`NAR1` 5-tier fees, `BRC`, two-tiered Profits Tax, Stamp Duty, `NNC1` incorporation costs) | EN / HK TC |
+| 4 | `hk-kyb-mcp-studio/` | https://hk-company.cloud.run/go/kyb-mcp | Developer · Live browser playground for `com.86hc/hongkong-company` MCP (6 safe read-only tools + 4 discovery methods), 8-platform config generator, and roadmap | EN |
+| 5 | `foreign-tin-checker/` | https://fintech-tools.cloud.run/go/foreign-tin | Industry Tool · Global Foreign TIN & W-8BEN-E Format Checker (`61` economies, real HK BRN vs CR trap, CN USCC mod-31, AU ABN mod-89, FR SIREN Luhn, offshore Line 9c exemptions) | EN |
+| 6 | `hague-apostille-checker/` | https://apostille.cloud.run | Industry Tool · 1961 Hague Apostille Route & Legalisation Checker (HCCH `cid=41`, `130` parties, HK → Mainland China `CAAO` transfer stamp, Vietnam `2026-09-11`, Thailand pending `2027-02-28`) | EN / HK TC |
+| 7 | `hk-cheque-writer/` | https://hk-company.cloud.run/go/hk-cheque | Industry Tool · Hong Kong Cheque Writer & Amount-in-Words Converter (EN banking words + HK `壹貳參肆` numerals, crossed `A/C Payee Only` preview, Cap. 19 date checks) | EN / HK TC |
+| 8 | `swift-mt103-decoder/` | https://fintech-tools.cloud.run/go/swift-mt103 | Industry Tool · Local Browser SWIFT MT103 Field Decoder (`{121}`, `:32A:`, `:33B:`, `:59:`, `:71A:`), PI Wire Builder (35-char wrap), and HK FPS / CHATS / SWIFT Rail Selector | EN |
+| 9 | `hk-deadline-cal/` | https://hk-company.cloud.run/go/hk-deadline | Compliance · HK Form NAR1 42-Day Deadline, 5-Tier Escalation, BRC Renewal & Profits Tax Block-Extension Calendar Generator with RFC 5545 `.ics` export | EN / HK TC |
 
 ## Local Development & Verification
 

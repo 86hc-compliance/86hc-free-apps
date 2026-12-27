@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong Company NAR1 42-Day Deadline &amp; Tax Calendar (.ics) - 86HC</title>
+  <meta name="description" content="Calculate Hong Kong company Form NAR1 42-day filing deadlines, 5-tier late fee escalation dates, Business Registration (BRC) renewal, and Profits Tax block extension dates with one-click .ics calendar export.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="suite-bar" aria-label="86HC Free Tools Suite">
+    <div class="suite-bar-inner">
+      <a class="suite-brand" href="https://hk-company.cloud.run/">86HC Free Tools</a>
+      <div class="suite-links">
+        <a href="https://company.cloud.run/">Company</a><a href="https://hk-company.cloud.run/">HK Hub</a>
+        <a href="https://fintech-tools.cloud.run/">FinTech Hub</a>
+        <a href="https://hk-registry-atlas.cloud.run/">HK Registry</a>
+        <a href="https://hk-company.cloud.run/go/hk-tax">Tax &amp; NAR1</a>
+        <a href="https://apostille.cloud.run/">Apostille</a>
+        <a href="https://fintech-tools.cloud.run/go/foreign-tin">Foreign TIN</a>
+        <a href="https://fintech-tools.cloud.run/go/swift-mt103">SWIFT MT103</a>
+        <a href="https://hk-company.cloud.run/go/hk-cheque">HK Cheque</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">HK Company Deadline Calendar</div>
+          <div class="brand-subtitle" data-i18n="brandSub">Form NAR1 42-day countdown, BRC renewal &amp; Profits Tax (.ics)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm hide-mobile" href="https://hk-company.cloud.run/go/hk-tax" data-i18n="calcLink">Fee Calculator ↗</a>
+        <button class="btn btn-sm" id="langToggle" type="button">繁體</button>
+        <button class="btn btn-sm" id="themeToggle" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div>
+        <h1 class="hero-title" data-i18n="heroTitle">Hong Kong Company Annual Return (NAR1) &amp; Tax Deadline Calendar</h1>
+        <p class="hero-lead" data-i18n="heroLead">Enter your incorporation date and financial year-end to compute exact Cap. 622 Form NAR1 42-day due dates, all 5 late-fee escalation dates, Business Registration renewal, and IRD Profits Tax block-extension windows—then export directly to Apple, Google, or Outlook Calendar (.ics).</p>
+      </div>
+      <div class="hero-pills">
+        <span class="badge badge-ok mono">Cap. 622 · Cap. 112</span>
+        <span class="badge mono">RFC 5545 .ics</span>
+      </div>
+    </section>
+
+    <section class="grid-layout">
+      <div class="panel">
+        <h2 class="section-title" data-i18n="inputHeading">Company Profile</h2>
+        <form id="deadlineForm" class="form-stack">
+          <label class="field">
+            <span class="field-label" data-i18n="lblCompany">Company Name (Optional, shown in calendar events)</span>
+            <input class="input" id="companyName" type="text" maxlength="120" placeholder="e.g. Acme Hong Kong Limited">
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="lblIncorp">Date of Incorporation (YYYY-MM-DD)</span>
+            <input class="input" id="incorpDate" type="date" required value="2024-03-15">
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="lblFye">Financial Year-End (Accounting Date)</span>
+            <select class="input" id="fyeCode">
+              <option value="M">31 March (IRD Code M — Block Extension to ~15 Nov)</option>
+              <option value="D">31 December (IRD Code D — Block Extension to ~15 Aug)</option>
+              <option value="N">Other Month-End (IRD Code N — 1 Month from Issue)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="lblBrc">Business Registration Certificate (BRC) Term</span>
+            <select class="input" id="brcTerm">
+              <option value="1">1-Year Certificate (Annual Renewal)</option>
+              <option value="3">3-Year Certificate (Triennial Renewal)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="lblYear">Target Anniversary / Compliance Cycle Year</span>
+            <input class="input" id="targetYear" type="number" min="2025" max="2035" value="2027">
+          </label>
+
+          <div class="action-row">
+            <button class="btn btn-primary" id="downloadIcsBtn" type="button" data-i18n="exportIcs">Download .ics Calendar File</button>
+            <button class="btn" id="copySummaryBtn" type="button" data-i18n="copySummary">Copy Schedule</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="section-title" data-i18n="resultsHeading">Statutory Deadline Schedule</h2>
+            <p class="section-sub" id="cycleSummary"></p>
+          </div>
+          <span class="badge badge-ok" id="countdownBadge"></span>
+        </div>
+
+        <div class="timeline" id="timelineList"></div>
+
+        <h3 class="sub-heading" data-i18n="escalationHeading">Form NAR1 5-Tier Statutory Fee Escalation</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colTier">Fee Tier</th>
+                <th data-i18n="colWindow">Delivery Window</th>
+                <th class="align-right" data-i18n="colFee">Statutory Fee</th>
+              </tr>
+            </thead>
+            <tbody id="tierTableBody"></tbody>
+          </table>
+        </div>
+        <p class="disclaimer" data-i18n="disclaimer">Reference schedule for Hong Kong private companies limited by shares under Companies Ordinance (Cap. 622) and Inland Revenue Department block extension practice. Confirm actual IRD return issue dates and public holiday rollovers with your licensed TCSP or tax representative.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>86HC (86hc.com)</strong> · HC BUSINESS LIMITED · CR No. 2442486 · BRN/UBI: 66820292 · Licensed TCSP: TC006431</div>
+      <div class="footer-links">
+        <a href="https://hk-company.cloud.run/">hk-company.cloud.run</a>
+        <a href="https://fintech-tools.cloud.run/">fintech-tools.cloud.run</a>
+        <a href="https://www.86hc.com" target="_blank" rel="noopener noreferrer">86hc.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
