@@ -1,0 +1,14 @@
+{
+  "name": "86hc-legal-tender-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Global Legal Tender & Cash-Limit Explorer (259 jurisdictions, 155 ISO 4217 currencies, 46 cash/AML policies) powered by 86HC Open Data (CC BY 4.0).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

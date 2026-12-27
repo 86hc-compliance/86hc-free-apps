@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Foreign TIN &amp; W-8BEN-E Format Checker - 86HC</title>
+  <meta name="description" content="Validate Foreign Tax Identification Number (FTIN) formats and checksums across 61 economies for IRS Form W-8BEN-E Part I, Line 9b, including Hong Kong 8-digit BRN/UBI vs 7-digit CR No. checks.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div>
+          <div class="brand-title">86HC Foreign TIN Checker</div>
+          <div class="brand-subtitle">IRS Form W-8BEN-E Line 9b format &amp; checksum verification</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm hide-mobile" href="https://www.86hc.com/en/w8bene-hk-tin-validator" target="_blank" rel="noopener noreferrer">Live HK BRN Lookup</a>
+        <a class="btn btn-sm hide-mobile" href="https://www.86hc.com/en/due-diligence" target="_blank" rel="noopener noreferrer">KYB Guide</a>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Global Foreign TIN &amp; W-8BEN-E Format Checker</h1>
+          <p class="hero-lead">
+            Verify supplier and counterparty Foreign Tax Identification Number (FTIN) formats across 61 economies before accepting IRS Form W-8BEN-E (Part I, Line 9b). Runs real statutory checksums locally in your browser &mdash; including Hong Kong 8-digit BRN/UBI vs legacy 7-digit CR No. trap detection, China USCC mod-31, Australia ABN mod-89, and France SIREN Luhn.
+          </p>
+        </div>
+        <div class="hero-pills">
+          <span class="badge badge-ok">100% Local Browser Check</span>
+          <span class="badge mono">61 Economies</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Coverage metrics">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiTotal">61</div>
+        <div class="kpi-label">Economies Covered</div>
+        <div class="kpi-sub">G20, EU-27, APAC &amp; offshore hubs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">4</div>
+        <div class="kpi-label">Statutory Checksums</div>
+        <div class="kpi-sub">HK BRN, CN USCC, AU ABN, FR SIREN</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiExempt">3</div>
+        <div class="kpi-label">FTIN-Exempt Hubs</div>
+        <div class="kpi-sub">Cayman, BVI, Bermuda (Line 9c)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">0</div>
+        <div class="kpi-label">Identifiers Uploaded</div>
+        <div class="kpi-sub">Client-side validation only</div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="TIN Checker sections">
+      <button class="tab-btn" role="tab" type="button" id="tab-validator" aria-controls="panel-validator" aria-selected="true" data-tab="validator">Format &amp; Checksum Validator</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-matrix" aria-controls="panel-matrix" aria-selected="false" data-tab="matrix">61-Economy Reference Matrix</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">W-8BEN-E Line 9b Checklist</button>
+    </div>
+
+    <!-- Tab 1: Validator -->
+    <section class="tab-panel" id="panel-validator" role="tabpanel" aria-labelledby="tab-validator">
+      <div class="panel">
+        <div class="preset-list">
+          <button class="preset-btn" type="button" data-preset="HK|66820292"><span class="preset-code">HK</span> 66820292 (Valid BRN)</button>
+          <button class="preset-btn" type="button" data-preset="HK|2442486"><span class="preset-code">HK</span> 2442486 (7-digit CR Trap)</button>
+          <button class="preset-btn" type="button" data-preset="HK|66820292-000"><span class="preset-code">HK</span> 66820292-000 (Branch Strip)</button>
+          <button class="preset-btn" type="button" data-preset="CN|91110000000000001H"><span class="preset-code">CN</span> USCC Mod-31 Sample</button>
+          <button class="preset-btn" type="button" data-preset="AU|51824753556"><span class="preset-code">AU</span> ABN 51824753556</button>
+          <button class="preset-btn" type="button" data-preset="KY|"><span class="preset-code">KY</span> Cayman FTIN Exemption</button>
+        </div>
+
+        <div class="val-grid">
+          <div class="panel-sub">
+            <div class="field">
+              <label class="field-label" for="tinCountry">Issuing Jurisdiction</label>
+              <select class="select" id="tinCountry"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="tinInput">Foreign TIN / Tax ID (entered on W-8BEN-E Line 9b)</label>
+              <input class="input mono" id="tinInput" type="text" placeholder="e.g. 66820292" value="66820292" autocomplete="off">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" type="button" id="validateBtn">Validate Identifier</button>
+              <button class="btn" type="button" id="clearBtn">Clear</button>
+            </div>
+            <div class="callout" id="countryFormatBox"></div>
+          </div>
+
+          <div class="verdict-card" id="verdictBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 61-Economy Matrix -->
+    <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading">Foreign TIN vs Corporate Registry Number Matrix</h2>
+            <p class="section-desc" style="margin-bottom:0;">Compare tax identifiers accepted on IRS Form W-8BEN-E Line 9b against separate company registration numbers.</p>
+          </div>
+          <div class="toolbar-group">
+            <select class="select" id="regionFilter" style="width:165px;" aria-label="Region filter">
+              <option value="all">All Regions</option>
+              <option value="APAC">APAC</option>
+              <option value="Europe">Europe</option>
+              <option value="Americas">Americas</option>
+              <option value="MEA">Middle East &amp; Africa</option>
+              <option value="Offshore">Offshore Hubs</option>
+            </select>
+            <input class="input" id="matrixSearch" type="search" placeholder="Search economy or TIN&hellip;" style="width:220px;">
+            <button class="btn btn-primary btn-sm" type="button" id="exportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Jurisdiction</th>
+                <th>Region</th>
+                <th>Foreign TIN (Line 9b)</th>
+                <th>Format / Example</th>
+                <th>Corporate Registry ID</th>
+                <th>W-8BEN-E Rule</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Guide -->
+    <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+      <div class="panel">
+        <h2 class="section-heading">IRS Form W-8BEN-E Part I, Line 9b Quick Reference</h2>
+        <p class="section-desc">Key cross-border AP and onboarding checks when collecting entity tax documentation from non-US payees.</p>
+        <div class="checklist-grid">
+          <div class="guide-card">
+            <h3>Hong Kong UBI Rule (2023-12-27)</h3>
+            <p>Under Hong Kong&rsquo;s Business Registration Ordinance (Cap. 310) and Unique Business Identifier regime, always record the <strong>8-digit Business Registration Number (BRN)</strong> as the Foreign TIN.</p>
+            <p>Strip any 3-digit branch suffix (such as <span class="mono">-000</span>) before entering Line 9b, and never substitute a legacy 7-digit Companies Registry Number (<span class="mono">CR No.</span>).</p>
+            <p><a href="https://www.86hc.com/en/w8bene-hk-tin-validator" target="_blank" rel="noopener noreferrer">Open live 86HC HK BRN Validator &rarr;</a></p>
+          </div>
+          <div class="guide-card">
+            <h3>EU &amp; UK Registry vs Tax ID Separation</h3>
+            <p>Most European and common-law jurisdictions maintain distinct corporate registry IDs and tax numbers. For example, UK Companies House numbers (<span class="mono">8 chars</span>) differ from HMRC 10-digit UTRs; German HRB docket numbers differ from Steuernummer / W-IdNr.</p>
+            <p>Match Line 9b strictly against the tax-authority-issued identifier, and separately verify good standing and UBOs against the commercial register.</p>
+          </div>
+          <div class="guide-card">
+            <h3>Zero-CIT Offshore FTIN Exemptions</h3>
+            <p>Where an entity is resident in a jurisdiction that does not issue corporate TINs for tax purposes (for instance, Cayman Islands, BVI, or Bermuda), IRS instructions allow ticking <strong>&ldquo;FTIN not legally required&rdquo;</strong> on Line 9c rather than entering a company number.</p>
+            <p>Always confirm tax residency status and Chapter 3/4 FATCA classification independently with the payee&rsquo;s tax adviser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Format verification does not confirm live tax residency or active registration; verify Hong Kong entities directly on 86hc.com.
+      </div>
+      <div class="footer-links">
+        <a href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a href="https://www.86hc.com/en/w8bene-hk-tin-validator" target="_blank" rel="noopener noreferrer">Live HK W-8BEN-E Validator</a>
+        <a href="https://www.86hc.com/en/due-diligence" target="_blank" rel="noopener noreferrer">Corporate Due Diligence</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

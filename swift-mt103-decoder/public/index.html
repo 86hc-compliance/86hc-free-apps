@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWIFT MT103 Decoder &amp; HK Wire Routing Studio - 86HC</title>
+  <meta name="description" content="Decode SWIFT MT103 payment messages locally in your browser (UETR, 32A, 33B, 50K, 56A, 57A, 59, 71A), build ISO 20022 Proforma Invoice wire instructions, and choose between FPS, CHATS, and SWIFT.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div>
+          <div class="brand-title">86HC SWIFT MT103 Decoder</div>
+          <div class="brand-subtitle">Local MT103 field parser, PI wire builder &amp; HK FPS / CHATS / SWIFT guide</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm hide-mobile" href="https://www.86hc.com/en/banking-guides/hk-bank-clearing-code-swift-code-list" target="_blank" rel="noopener noreferrer">Full 326-Bank HKICL List</a>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">SWIFT MT103 Field Decoder &amp; HK Wire Routing Studio</h1>
+          <p class="hero-lead">
+            Paste any MT103 confirmation to inspect <span class="mono">{121}</span> UETR, <span class="mono">:32A:</span> settlement amount, intermediary fee deductions, <span class="mono">:59:</span> beneficiary errors (fake HK IBAN or &gt;35-char lines), and <span class="mono">:71A:</span> (<span class="mono">OUR/SHA/BEN</span>) accounting notes. Everything parses strictly in your browser with zero network uploads.
+          </p>
+        </div>
+        <div class="hero-pills">
+          <span class="badge badge-ok">100% Local Browser Parsing</span>
+          <span class="badge mono">MT103 / CBPR+</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="MT103 Studio sections">
+      <button class="tab-btn" role="tab" type="button" id="tab-decoder" aria-controls="panel-decoder" aria-selected="true" data-tab="decoder">MT103 Message Decoder</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-pi" aria-controls="panel-pi" aria-selected="false" data-tab="pi">Proforma Invoice Wire Builder</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-rails" aria-controls="panel-rails" aria-selected="false" data-tab="rails">HK Rail Selector &amp; Bank Codes</button>
+    </div>
+
+    <!-- Tab 1: MT103 Decoder -->
+    <section class="tab-panel" id="panel-decoder" role="tabpanel" aria-labelledby="tab-decoder">
+      <div class="panel">
+        <div class="preset-list">
+          <button class="preset-btn" type="button" data-sample="sha">USD SHA (USD 35 deduction)</button>
+          <button class="preset-btn" type="button" data-sample="our">USD OUR (Full receipt)</button>
+          <button class="preset-btn" type="button" data-sample="iban">Fake HK IBAN Error</button>
+          <button class="preset-btn" type="button" data-sample="long59">Long Name &gt;35-Char Split</button>
+        </div>
+
+        <div class="decode-grid">
+          <div>
+            <label class="field-label" for="mt103Input">Paste raw SWIFT MT103 message (processed locally only)</label>
+            <textarea class="textarea" id="mt103Input" spellcheck="false"></textarea>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" type="button" id="decodeBtn">Decode MT103</button>
+              <button class="btn btn-sm" type="button" id="clearMtBtn">Clear</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-strip" id="mtKpis"></div>
+            <div class="diag-list" id="mtDiags"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tag</th>
+                    <th>Field Meaning</th>
+                    <th>Parsed Value</th>
+                  </tr>
+                </thead>
+                <tbody id="mtFieldsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: PI Wire Builder -->
+    <section class="tab-panel" id="panel-pi" role="tabpanel" aria-labelledby="tab-pi" hidden>
+      <div class="panel">
+        <h2 class="section-heading">Proforma Invoice (PI) Standard Wire Instructions</h2>
+        <p class="section-desc">Generate STP-friendly beneficiary wire blocks for overseas buyers with automatic 35-character <span class="mono">:59:</span> line wrapping and ISO 20022 structured address formatting.</p>
+
+        <div class="decode-grid">
+          <div class="panel-sub">
+            <div class="field">
+              <label class="field-label" for="piBankSel">Beneficiary Bank in Hong Kong</label>
+              <select class="select" id="piBankSel"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="piBranch">3-Digit Branch Code</label>
+                <input class="input mono" id="piBranch" type="text" value="808" maxlength="3">
+              </div>
+              <div class="field">
+                <label class="field-label" for="piAcct">Account Number</label>
+                <input class="input mono" id="piAcct" type="text" value="123456-838">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="piName">Exact Legal Name (per Certificate of Incorporation)</label>
+              <input class="input" id="piName" type="text" value="ALPHA GLOBAL TRADING (H.K.) LIMITED">
+            </div>
+            <div class="field">
+              <label class="field-label" for="piStreet">Structured Street / Building Address</label>
+              <input class="input" id="piStreet" type="text" value="Unit 801, 8/F, Example Commercial Building, Tsim Sha Tsui">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="piCharge">Charge Clause (Field 71A)</label>
+                <select class="select mono" id="piCharge">
+                  <option value="OUR" selected>OUR (Payer bears all bank charges)</option>
+                  <option value="SHA">SHA (Shared charges)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="piRef">Invoice / Reference (Field 70)</label>
+                <input class="input mono" id="piRef" type="text" value="PI-2026-0088">
+              </div>
+            </div>
+            <button class="btn btn-primary" type="button" id="copyPiBtn">Copy Wire Block</button>
+          </div>
+
+          <div>
+            <div class="toolbar" style="margin-bottom:8px;">
+              <strong style="font-size:13.5px; font-weight:600;">Copy-Ready Proforma Invoice Block</strong>
+              <span class="badge mono" id="piLineBadge">:59: Line Length</span>
+            </div>
+            <pre class="code-block" id="piPreview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: HK Rail Selector & Bank Directory -->
+    <section class="tab-panel" id="panel-rails" role="tabpanel" aria-labelledby="tab-rails" hidden>
+      <div class="panel">
+        <h2 class="section-heading">HK Payment Rail Selector: FPS vs CHATS (RTGS) vs SWIFT</h2>
+        <p class="section-desc">Avoid paying overseas intermediary fees on domestic Hong Kong USD or EUR transfers.</p>
+        <div class="field-row" style="max-width:560px;">
+          <div class="field">
+            <label class="field-label" for="railOrigin">Transfer Scope</label>
+            <select class="select" id="railOrigin">
+              <option value="hk_local" selected>Hong Kong Local (HK Bank &rarr; HK Bank)</option>
+              <option value="cross_border">Cross-Border (Overseas / Mainland &harr; HK)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="railCcy">Settlement Currency</label>
+            <select class="select mono" id="railCcy">
+              <option value="HKD">HKD</option>
+              <option value="CNY">CNY / CNH</option>
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP / Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="rail-card" id="railOutput"></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading">Major Hong Kong Bank Clearing Codes &amp; SWIFT BICs</h2>
+            <p class="section-desc" style="margin-bottom:0;">Snapshot 2026-10-18 (12 licensed banks). Need all 326 clearing institutions &amp; 3,343 branches? Open the <a href="https://www.86hc.com/en/banking-guides/hk-bank-clearing-code-swift-code-list" target="_blank" rel="noopener noreferrer">full HKICL live directory</a>.</p>
+          </div>
+          <input class="input" id="bankSearch" type="search" placeholder="Search bank, code, SWIFT&hellip;" style="width:230px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Clearing</th>
+                <th>SWIFT BIC</th>
+                <th>Bank Name</th>
+                <th>Category</th>
+                <th>Banking Guides</th>
+              </tr>
+            </thead>
+            <tbody id="bankTbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="https://www.86hc.com/en/open-bank-account" target="_blank" rel="noopener noreferrer">HK Corporate Bank Account Opening</a>
+          <a class="btn btn-sm" href="https://www.86hc.com/en/insights/hk-bank-code-swift-chats-mt103-guide" target="_blank" rel="noopener noreferrer">Read Full MT103 &amp; CHATS Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). MT103 parsing runs 100% locally in your browser.
+      </div>
+      <div class="footer-links">
+        <a href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a href="https://www.86hc.com/en/open-bank-account" target="_blank" rel="noopener noreferrer">Bank Account Opening</a>
+        <a href="https://www.86hc.com/en/banking-guides/hk-bank-clearing-code-swift-code-list" target="_blank" rel="noopener noreferrer">HKICL Bank Directory</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

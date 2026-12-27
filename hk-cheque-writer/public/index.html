@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong Cheque Writer &amp; Amount-in-Words Converter - 86HC</title>
+  <meta name="description" content="Convert amounts into Hong Kong banking English words and Traditional Chinese financial numerals (壹貳參肆), preview crossed A/C Payee Only cheques (Cap. 19), and check 6-month stale dates.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">86HC HK Cheque Writer</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">Cap. 19 crossed cheque preview &amp; EN / HK TC amount in words</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="langToggle" type="button">繁體</button>
+        <button class="btn btn-sm hide-mobile" id="printBtn" type="button" data-i18n="printBtn">Print Cheat Sheet</button>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">Hong Kong Cheque Writer &amp; Amount-in-Words Converter</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Convert figures instantly into orthodox Hong Kong banking English words and Traditional Chinese financial numerals (壹貳參肆伍陸柒捌玖), preview a crossed <span class="mono">A/C Payee Only</span> specimen layout under the Bills of Exchange Ordinance (Cap. 19), and verify 6-month stale cheque dates.
+          </p>
+        </div>
+        <span class="badge badge-ok" data-i18n="pillLocal">Zero Data Uploaded</span>
+      </div>
+    </section>
+
+    <div class="work-grid">
+      <section class="panel controls-panel">
+        <h2 class="section-heading" data-i18n="ctrlHeading">Cheque Details</h2>
+        <div class="preset-list" style="margin-top:10px;">
+          <button class="preset-btn" type="button" data-payee="ird">IRD / BRC / Stamp</button>
+          <button class="preset-btn" type="button" data-payee="cr">Companies Registry</button>
+          <button class="preset-btn" type="button" data-payee="supplier">Corporate Supplier</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="amountInput" data-i18n="lblAmount">Amount</label>
+            <input class="input num" id="amountInput" type="number" min="0.01" max="999999999999.99" step="0.01" value="165000">
+          </div>
+          <div class="field">
+            <label class="field-label" for="currencySel" data-i18n="lblCurrency">Currency</label>
+            <select class="select mono" id="currencySel">
+              <option value="HKD" selected>HKD</option>
+              <option value="USD">USD</option>
+              <option value="CNY">CNY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="payeeInput" data-i18n="lblPayee">Payee Name (Exact Legal Title)</label>
+          <input class="input" id="payeeInput" type="text" value="The Government of the Hong Kong Special Administrative Region">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="dateInput" data-i18n="lblDate">Issue Date (YYYY-MM-DD)</label>
+          <input class="input num" id="dateInput" type="date">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="chequeLangSel" data-i18n="lblChequeLang">Cheque Preview Text Language</label>
+          <select class="select" id="chequeLangSel">
+            <option value="en">English Words</option>
+            <option value="tc">繁體中文大寫</option>
+          </select>
+        </div>
+
+        <label class="check-line"><input type="checkbox" id="optCrossed" checked> <span data-i18n="chkCrossed">Crossed cheque &mdash; A/C Payee Only</span></label>
+        <label class="check-line"><input type="checkbox" id="optNonNeg" checked> <span data-i18n="chkNonNeg">Add &ldquo;Not Negotiable&rdquo;</span></label>
+        <label class="check-line"><input type="checkbox" id="optStrikeBearer" checked> <span data-i18n="chkBearer">Strike out &ldquo;Or Bearer&rdquo;</span></label>
+
+        <div class="callout" id="backNoteBox"></div>
+      </section>
+
+      <section>
+        <div class="panel">
+          <div class="cheque-shell" id="chequeCanvas" role="region" aria-label="Specimen cheque preview">
+            <svg class="cheque-crossing-svg" id="crossingSvg" viewBox="0 0 165 125" aria-hidden="true">
+              <line x1="8" y1="88" x2="96" y2="6" stroke="var(--cheque-cross)" stroke-width="1.6"/>
+              <line x1="20" y1="100" x2="108" y2="18" stroke="var(--cheque-cross)" stroke-width="1.6"/>
+              <text x="56" y="54" transform="rotate(-42.5 56 54)" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--cheque-cross)">A/C PAYEE ONLY</text>
+              <text x="64" y="66" transform="rotate(-42.5 64 66)" text-anchor="middle" font-size="8" font-weight="500" fill="var(--cheque-cross)" id="nonNegSvgText">NOT NEGOTIABLE</text>
+            </svg>
+
+            <div class="cheque-top">
+              <div class="cheque-specimen-tag">SPECIMEN PREVIEW &middot; CAP. 19 COMPLIANT FORMAT</div>
+              <div class="cheque-date-box">
+                <span class="cheque-date-lbl" id="pvDateLbl">Date</span>
+                <span class="cheque-date-val" id="pvDate">-- / -- / ----</span>
+              </div>
+            </div>
+
+            <div class="cheque-payee-row">
+              <span class="cheque-field-lbl" id="pvPayLbl">Pay</span>
+              <span class="cheque-line-val" id="pvPayee"></span>
+              <span class="cheque-bearer struck" id="pvBearer">Or Bearer</span>
+            </div>
+
+            <div class="cheque-amount-grid">
+              <div style="display:flex; align-items:flex-end; gap:10px;">
+                <span class="cheque-field-lbl" id="pvWordsLbl">HK Dollars</span>
+                <div class="cheque-words-box" id="pvWords"></div>
+              </div>
+              <div class="cheque-figures-box">
+                <span class="cheque-ccy" id="pvCcy">HK$</span>
+                <span class="cheque-figures-val" id="pvFigures"></span>
+              </div>
+            </div>
+
+            <div class="cheque-bottom">
+              <span class="cheque-micr">000000 &nbsp; 000 &nbsp; 000000000</span>
+              <div class="cheque-sig-line" id="pvSigLbl">Authorized Signature(s)</div>
+            </div>
+          </div>
+
+          <div id="dateStatusBox" class="callout callout-ok"></div>
+
+          <div class="output-cards">
+            <div class="output-card">
+              <div class="output-k">
+                <span>English Cheque Words</span>
+                <button class="btn btn-sm" type="button" id="copyEnBtn">Copy</button>
+              </div>
+              <div class="output-v" id="outEnWords"></div>
+            </div>
+            <div class="output-card">
+              <div class="output-k">
+                <span>繁體中文大寫金額</span>
+                <button class="btn btn-sm" type="button" id="copyTcBtn">Copy</button>
+              </div>
+              <div class="output-v" id="outTcWords"></div>
+            </div>
+            <div class="output-card" style="grid-column: 1 / -1;">
+              <div class="output-k">
+                <span data-i18n="lblFigsOut">Formatted Figures (no leading gap, trailing dash)</span>
+                <button class="btn btn-sm" type="button" id="copyFigBtn">Copy</button>
+              </div>
+              <div class="output-v num" id="outFigures" style="font-size:18px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <h2 class="section-heading" style="margin:0;" data-i18n="chkHeading">Bounce Prevention Checklist (Cap. 19)</h2>
+            <a class="btn btn-primary btn-sm" id="guideLinkBtn" href="https://www.86hc.com/en/insights/hk-company-cheque-writing-crossed-guide" target="_blank" rel="noopener noreferrer" data-i18n="readGuide">Read Full Cheque Guide</a>
+          </div>
+          <div class="check-grid">
+            <div class="mini-card">
+              <h3>Cap. 19 s.9(2) — Words Govern</h3>
+              <p>Where words and figures conflict, words prevail legally &mdash; in practice, Hong Kong banks bounce the cheque for mismatch.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Cap. 19 s.76 &amp; s.81A — Crossing</h3>
+              <p>Strike out &ldquo;Or Bearer&rdquo; and draw two parallel lines marked &ldquo;A/C Payee Only&rdquo; so proceeds enter only the named payee&rsquo;s account.</p>
+            </div>
+            <div class="mini-card">
+              <h3>6-Month Rule &amp; One Pen</h3>
+              <p>Use one indelible blue or black pen throughout. Never deposit post-dated cheques early, and re-issue cheques older than 6 calendar months.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div id="footerLegal">
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Specimen layout for formatting guidance only; verify exact bank mandate requirements before issuing cheques.
+      </div>
+      <div class="footer-links">
+        <a id="fHome" href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a id="fGuide" href="https://www.86hc.com/en/insights/hk-company-cheque-writing-crossed-guide" target="_blank" rel="noopener noreferrer">Cheque Writing Guide</a>
+        <a id="fAnnual" href="https://www.86hc.com/en/company-annual-return" target="_blank" rel="noopener noreferrer">Annual Return (NAR1)</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

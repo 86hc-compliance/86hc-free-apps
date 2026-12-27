@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong Corporate Registry 67-Year Atlas - 86HC</title>
+  <meta name="description" content="Explore 67 years of Hong Kong company incorporations and retention (1960–2026 YTD), Top 50 commercial buildings, 32 statutory regulatory registers, HKEX active issuers, bank clearing codes, and Cap. 622 forms.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div class="brand-titles">
+          <div class="brand-title" data-i18n="brandTitle">86HC HK Registry Atlas</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">Open macro census &amp; statutory reference (1960–2026 YTD)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="langToggle" type="button" aria-label="Switch language">繁體</button>
+        <button class="btn btn-sm hide-mobile" id="printBtn" type="button" data-i18n="printBtn">Print Report</button>
+        <a class="btn btn-sm hide-mobile" id="openDataNav" href="https://www.86hc.com/en/open-data" target="_blank" rel="noopener noreferrer" data-i18n="openDataLink">Open Data</a>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">Hong Kong Corporate Registry 67-Year Macro Atlas</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Open, zero-login reference dashboard compiled from Hong Kong statutory public registers: annual incorporations and survival cohorts (1960–2026 YTD), Top 50 commercial buildings, 32 regulatory licensing authorities, HKEX active issuers, bank clearing codes, and Cap. 622 forms.
+          </p>
+        </div>
+        <div class="hero-pills">
+          <span class="badge mono">v1.1.2</span>
+          <span class="badge badge-ok mono">CC-BY-4.0</span>
+          <span class="badge badge-warn mono">YTD 2026-10-28</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice-banner" id="comparabilityNotice"></div>
+
+    <section class="kpi-grid" aria-label="Atlas metrics">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiYears">67</div>
+        <div class="kpi-label" data-i18n="kpiYearsLbl">Years Covered</div>
+        <div class="kpi-sub">1960–2026 YTD</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiBuildings">50</div>
+        <div class="kpi-label" data-i18n="kpiBuildingsLbl">Top Commercial Buildings</div>
+        <div class="kpi-sub" data-i18n="kpiBuildingsSub">Ranked by entity count</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiRegulators">32</div>
+        <div class="kpi-label" data-i18n="kpiRegulatorsLbl">Statutory Regulators</div>
+        <div class="kpi-sub" data-i18n="kpiRegulatorsSub">Public licence registers</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiIssuers">2,826</div>
+        <div class="kpi-label" data-i18n="kpiIssuersLbl">HKEX Active Issuers</div>
+        <div class="kpi-sub" data-i18n="kpiIssuersSub">Main Board + GEM</div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Atlas sections">
+      <button class="tab-btn" role="tab" type="button" id="tab-yearly" aria-controls="panel-yearly" aria-selected="true" data-tab="yearly" data-i18n="tabYearly">67-Year Formations &amp; Survival</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-buildings" aria-controls="panel-buildings" aria-selected="false" data-tab="buildings" data-i18n="tabBuildings">Top 50 Commercial Buildings</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-regulators" aria-controls="panel-regulators" aria-selected="false" data-tab="regulators" data-i18n="tabRegulators">32 Regulators &amp; HKEX</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-banks" aria-controls="panel-banks" aria-selected="false" data-tab="banks" data-i18n="tabBanks">Banks &amp; Cap. 622 Forms</button>
+    </div>
+
+    <!-- Tab 1: Yearly -->
+    <section class="tab-panel" id="panel-yearly" role="tabpanel" aria-labelledby="tab-yearly">
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="yearlyHeading">Annual Incorporations &amp; Cohort Retention (1960–2026 YTD)</h2>
+            <p class="section-desc" data-i18n="yearlyDesc">Snapshot compiled 2026-10-28. Hover or select any year bar to inspect exact figures.</p>
+          </div>
+          <div class="toolbar-group">
+            <div class="pill-group" id="yearRangeGroup">
+              <button class="pill-btn active" type="button" data-range="all" data-i18n="rangeAll">All (1960–2026)</button>
+              <button class="pill-btn" type="button" data-range="2000" data-i18n="range2000">2000–2026</button>
+              <button class="pill-btn" type="button" data-range="2015" data-i18n="range2015">2015–2026</button>
+            </div>
+            <div class="pill-group" id="metricGroup">
+              <button class="pill-btn active" type="button" data-metric="stack" data-i18n="metricStack">Live vs Dissolved</button>
+              <button class="pill-btn" type="button" data-metric="retention" data-i18n="metricRetention">Retention %</button>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="exportYearlyCsv" data-i18n="exportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="chart-readout" id="yearlyReadout"></div>
+        <div class="chart-box" id="yearlyChartWrap"></div>
+        <div class="chart-legend" id="yearlyLegend"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="th-sort" data-ysort="incorporation_year" data-i18n="colYear">Year</th>
+                <th class="th-sort align-right" data-ysort="total_incorporated" data-i18n="colTotal">Incorporated</th>
+                <th class="th-sort align-right" data-ysort="live_active_count" data-i18n="colLive">Live</th>
+                <th class="th-sort align-right" data-ysort="dissolved_or_inactive_count" data-i18n="colDissolved">Dissolved</th>
+                <th class="th-sort align-right" data-ysort="active_retention_rate_pct" data-i18n="colRetention">Retention %</th>
+                <th data-i18n="colPeriod">Period</th>
+                <th data-i18n="colArchive">Archive</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Buildings -->
+    <section class="tab-panel" id="panel-buildings" role="tabpanel" aria-labelledby="tab-buildings" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="bldgHeading">Top 50 Commercial Buildings by Registered Entity Density</h2>
+            <p class="section-desc" data-i18n="bldgDesc">Snapshot compiled 2026-10-28. High density often reflects registered office service addresses.</p>
+          </div>
+          <div class="toolbar-group">
+            <select class="select" id="districtFilter" aria-label="District filter"></select>
+            <input class="input" id="bldgSearch" type="search" placeholder="Search building&hellip;" style="width: 220px;">
+            <button class="btn btn-primary btn-sm" type="button" id="exportBldgCsv" data-i18n="exportCsv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="chart-box" id="bldgChartWrap"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colRank">Rank</th>
+                <th data-i18n="colBuilding">Building</th>
+                <th data-i18n="colDistrict">District</th>
+                <th class="align-right" data-i18n="colEntities">Registered Entities</th>
+                <th data-i18n="colDirectory">Directory</th>
+              </tr>
+            </thead>
+            <tbody id="bldgTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Regulators & HKEX -->
+    <section class="tab-panel" id="panel-regulators" role="tabpanel" aria-labelledby="tab-regulators" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="hkexHeading">HKEX Active Listed Issuers Summary</h2>
+            <p class="section-desc" data-i18n="hkexDesc">Macro breakdown across Main Board and GEM as of 2026-10-28.</p>
+          </div>
+        </div>
+        <div class="board-grid" id="hkexGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="regHeading">32 Statutory Regulatory Licence Registers</h2>
+            <p class="section-desc" data-i18n="regDesc">Cross-sectional count of licensed records compiled 2026-10-28.</p>
+          </div>
+          <div class="toolbar-group">
+            <input class="input" id="regSearch" type="search" placeholder="Filter register&hellip;" style="width: 220px;">
+            <button class="btn btn-primary btn-sm" type="button" id="exportRegCsv" data-i18n="exportCsv">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colRegulator">Regulatory Register</th>
+                <th class="align-right" data-i18n="colRecords">Licensed Records</th>
+                <th data-i18n="colDirectory">Directory</th>
+              </tr>
+            </thead>
+            <tbody id="regTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-heading" data-i18n="authHeading">Core Licensing Authorities &amp; Governing Ordinances</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colAuthority">Authority &amp; Register</th>
+                <th data-i18n="colOrdinance">Governing Ordinance</th>
+                <th data-i18n="colDirectory">Directory</th>
+              </tr>
+            </thead>
+            <tbody id="authTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Banks & Cap. 622 Forms -->
+    <section class="tab-panel" id="panel-banks" role="tabpanel" aria-labelledby="tab-banks" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="bankHeading">Hong Kong Licensed Banks — Clearing Codes &amp; SWIFT BICs</h2>
+            <p class="section-desc" data-i18n="bankDesc">Reference dictionary (snapshot 2026-10-18). Click any code to copy.</p>
+          </div>
+          <input class="input" id="bankSearch" type="search" placeholder="Search bank, code, SWIFT&hellip;" style="width: 230px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colClear">Clearing</th>
+                <th>SWIFT BIC</th>
+                <th data-i18n="colBankName">Bank Name</th>
+                <th data-i18n="colCategory">Category</th>
+                <th data-i18n="colLinks">Resources</th>
+              </tr>
+            </thead>
+            <tbody id="bankTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-heading" data-i18n="formHeading">Cap. 622 Companies Registry Statutory Forms Dictionary</h2>
+        <p class="section-desc" data-i18n="formDesc">Snapshot 2026-10-18. Core filing codes, statutory deadlines, and fee ranges.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colFormCode">Form</th>
+                <th data-i18n="colFormName">Title</th>
+                <th data-i18n="colSection">Cap. 622</th>
+                <th data-i18n="colDeadline">Statutory Deadline</th>
+                <th data-i18n="colLinks">Links</th>
+              </tr>
+            </thead>
+            <tbody id="formTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation Kit -->
+    <section class="cite-box" aria-label="Citation kit">
+      <div class="toolbar">
+        <div>
+          <strong style="font-size: 14px; font-weight: 600;" data-i18n="citeTitle">Journalist &amp; Academic Citation Kit</strong>
+          <div class="note-text" style="font-size: 12.5px; color: var(--text-muted);" data-i18n="citeSub">One-click formatted citations for articles, reports, and academic papers (DOI: 10.5281/zenodo.23722562).</div>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-sm" type="button" data-cite="apa">Copy APA</button>
+          <button class="btn btn-sm" type="button" data-cite="bibtex">Copy BibTeX</button>
+          <button class="btn btn-sm" type="button" data-cite="chicago">Copy Chicago</button>
+          <button class="btn btn-sm" type="button" data-cite="plain">Copy Attribution</button>
+        </div>
+      </div>
+      <pre class="cite-pre" id="citePreview"></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div id="footerLegal">
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Data licence: <span class="mono">CC-BY-4.0</span>.
+      </div>
+      <div class="footer-links">
+        <a id="fHome" href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a id="fOpenData" href="https://www.86hc.com/en/open-data" target="_blank" rel="noopener noreferrer">Open Data Hub</a>
+        <a href="https://doi.org/10.5281/zenodo.23722562" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
+        <a href="https://github.com/86hc-compliance/hk-statutory-compliance-datasets" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

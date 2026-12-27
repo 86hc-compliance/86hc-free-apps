@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1961 Hague Apostille Route &amp; Legalisation Checker - 86HC</title>
+  <meta name="description" content="Determine whether cross-border corporate documents require a 1961 Hague Apostille, consular legalisation, or Hong Kong China-Appointed Attesting Officer (CAAO) attestation and transfer stamp.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">86HC Apostille Route Checker</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">1961 Hague Convention (HCCH cid=41) &amp; HK CAAO routing</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="langToggle" type="button">繁體</button>
+        <a class="btn btn-sm hide-mobile" href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" target="_blank" rel="noopener noreferrer">HCCH Status Table</a>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">1961 Hague Apostille &amp; Legalisation Route Checker</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Select document origin, destination, and type to identify the exact cross-border authentication route &mdash; distinguishing 1961 Hague Apostilles (130 contracting parties), consular legalisation, pending accessions (Thailand 2027-02-28), and Hong Kong&rsquo;s China-Appointed Attesting Officer (CAAO) transfer mechanism for Mainland China.
+          </p>
+        </div>
+        <div class="hero-pills">
+          <span class="badge badge-ok mono">130 HCCH Parties</span>
+          <span class="badge mono">HK High Court: HK$&nbsp;125</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Apostille sections">
+      <button class="tab-btn" role="tab" type="button" id="tab-checker" aria-controls="panel-checker" aria-selected="true" data-tab="checker" data-i18n="tabChecker">Route Checker</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-directory" aria-controls="panel-directory" aria-selected="false" data-tab="directory" data-i18n="tabDirectory">Contracting Parties &amp; Status Directory</button>
+    </div>
+
+    <section class="tab-panel" id="panel-checker" role="tabpanel" aria-labelledby="tab-checker">
+      <div class="panel">
+        <div class="preset-list">
+          <button class="preset-btn" type="button" data-preset="HK|CN|private"><span class="preset-code">HK&rarr;CN</span> Mainland China (CAAO)</button>
+          <button class="preset-btn" type="button" data-preset="HK|US|public"><span class="preset-code">HK&rarr;US</span> United States (Public)</button>
+          <button class="preset-btn" type="button" data-preset="HK|CA|private"><span class="preset-code">HK&rarr;CA</span> Canada (EIF 2024-01-11)</button>
+          <button class="preset-btn" type="button" data-preset="HK|VN|private"><span class="preset-code">HK&rarr;VN</span> Vietnam (EIF 2026-09-11)</button>
+          <button class="preset-btn" type="button" data-preset="HK|TH|private"><span class="preset-code">HK&rarr;TH</span> Thailand (Pending 2027)</button>
+          <button class="preset-btn" type="button" data-preset="HK|AE|private"><span class="preset-code">HK&rarr;AE</span> UAE (Consular)</button>
+        </div>
+
+        <div class="route-grid">
+          <div class="panel-sub">
+            <div class="field">
+              <label class="field-label" for="originSel" data-i18n="lblOrigin">Document Origin (Issued In)</label>
+              <select class="select" id="originSel"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="destSel" data-i18n="lblDest">Destination (Used In)</label>
+              <select class="select" id="destSel"></select>
+            </div>
+            <div class="field">
+              <span class="field-label" data-i18n="lblDocType">Document Type</span>
+              <div class="radio-group" id="docTypeGroup">
+                <label class="radio-card selected">
+                  <input type="radio" name="docType" value="public" checked>
+                  <span><strong data-i18n="optPublic">Official Public Record</strong><br><span style="color:var(--text-muted); font-size:12px;" data-i18n="subPublic">e.g. Registrar-certified CI / NAR1 / BRC</span></span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="docType" value="private">
+                  <span><strong data-i18n="optPrivate">Private Corporate Document</strong><br><span style="color:var(--text-muted); font-size:12px;" data-i18n="subPrivate">Board resolution, POA, SCR, contracts</span></span>
+                </label>
+              </div>
+            </div>
+            <button class="btn btn-sm" id="swapBtn" type="button" data-i18n="swapBtn">Swap Origin &amp; Destination</button>
+          </div>
+
+          <div class="verdict-card" id="routeResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-directory" role="tabpanel" aria-labelledby="tab-directory" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading" data-i18n="dirHeading">Curated HCCH 1961 Convention Status Directory</h2>
+            <p class="section-desc" style="margin-bottom:0;" data-i18n="dirDesc">Covers 110+ major commercial jurisdictions (full official list of 130 contracting parties maintained on hcch.net).</p>
+          </div>
+          <div class="toolbar-group">
+            <select class="select" id="dirFilter" style="width:185px;" aria-label="Status filter">
+              <option value="all">All Jurisdictions</option>
+              <option value="party">Contracting Parties</option>
+              <option value="recent">Recent (2023–2026)</option>
+              <option value="pending">Pending Accession</option>
+              <option value="non_party">Non-Parties (Consular)</option>
+            </select>
+            <input class="input" id="dirSearch" type="search" placeholder="Search country or code&hellip;" style="width:210px;">
+            <button class="btn btn-primary btn-sm" id="exportCsvBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th data-i18n="colJurisdiction">Jurisdiction</th>
+                <th data-i18n="colStatus">Convention Status</th>
+                <th data-i18n="colEif">Entry Into Force</th>
+                <th data-i18n="colNotes">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="dirTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div id="footerLegal">
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Always verify bilateral objections and receiving-authority requirements on the official HCCH status table prior to dispatch.
+      </div>
+      <div class="footer-links">
+        <a id="fHome" href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a id="fGuide" href="https://www.86hc.com/en/insights/hk-company-apostille-caao-notarization-guide" target="_blank" rel="noopener noreferrer">Apostille vs CAAO Guide</a>
+        <a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41" target="_blank" rel="noopener noreferrer">HCCH Official Status Table</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "86hc-foreign-tin-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Global Foreign TIN & IRS Form W-8BEN-E format and checksum validator covering 55+ economies, including Hong Kong 8-digit BRN/UBI vs 7-digit CR No. checks.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

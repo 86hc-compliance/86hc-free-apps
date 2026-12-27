@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hk-registry-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hong Kong Corporate Registry 67-Year Macro Atlas (1960–2026 YTD, Top 50 commercial buildings, 32 regulators, HKEX, clearing codes & Cap. 622 forms) powered by 86HC Open Data (CC BY 4.0).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

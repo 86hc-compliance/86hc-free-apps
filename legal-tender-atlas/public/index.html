@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Legal Tender &amp; Cash-Limit Explorer - 86HC</title>
+  <meta name="description" content="Explore statutory legal tender acceptance limits across 259 jurisdictions and 155 ISO 4217 currencies, plus retail cash-acceptance and AML thresholds across 46 economies (100% G20).">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div class="brand-titles">
+          <div class="brand-title">86HC Legal Tender Atlas</div>
+          <div class="brand-subtitle">ISO 3166 &amp; ISO 4217 statutory acceptance &amp; AML cash caps</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm hide-mobile" href="https://doi.org/10.5281/zenodo.25626666" target="_blank" rel="noopener noreferrer">DOI</a>
+        <a class="btn btn-sm hide-mobile" href="https://www.86hc.com/en/open-data" target="_blank" rel="noopener noreferrer">86HC Open Data</a>
+        <button class="btn btn-sm btn-icon" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Global Legal Tender &amp; Cash-Limit Explorer</h1>
+          <p class="hero-lead">
+            Inspect statutory denomination limits, monetary union inheritance, and separate retail cash-acceptance or AML payment ceilings across every ISO 3166 jurisdiction and active ISO 4217 currency. All figures run locally in your browser from verified primary statutes (<span class="mono">CC-BY-4.0</span>).
+          </p>
+        </div>
+        <div class="hero-meta-pills">
+          <span class="badge mono">v1.0.0</span>
+          <span class="badge">Primary Statutes</span>
+          <span class="badge badge-ok">100% G20 Cash Policy</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Dataset summary">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiJurisdictions">259</div>
+        <div class="kpi-label">Jurisdictions</div>
+        <div class="kpi-sub">249 ISO 3166-1 + 10 subdivisions &amp; unions</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiCurrencies">155</div>
+        <div class="kpi-label">Active Currencies</div>
+        <div class="kpi-sub">SIX Group ISO 4217 List One</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiRules">3,435</div>
+        <div class="kpi-label">Effective Rules</div>
+        <div class="kpi-sub"><span id="kpiDirect">1,961</span> direct + union-inherited</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpiPolicies">46</div>
+        <div class="kpi-label">Cash &amp; AML Policies</div>
+        <div class="kpi-sub">100% G20 coverage</div>
+      </div>
+    </section>
+
+    <section class="preset-bar" aria-label="Real-world edge cases">
+      <div class="preset-header">
+        <h2 class="preset-title">Quick Edge Cases</h2>
+        <span class="note-text">Select a jurisdiction to jump directly to its statutory breakdown</span>
+      </div>
+      <div class="preset-list">
+        <button class="preset-btn" type="button" data-preset="AU|AUD"><span class="preset-code">AU</span> 2026 Mandatory Cash (&le; AUD 500)</button>
+        <button class="preset-btn" type="button" data-preset="SE|SEK"><span class="preset-code">SE</span> 2026 Mandatory Cash (&le; SEK 5,920)</button>
+        <button class="preset-btn" type="button" data-preset="GB-SCT|GBP"><span class="preset-code">GB-SCT</span> Scotland Notes (Not Legal Tender)</button>
+        <button class="preset-btn" type="button" data-preset="IN|INR"><span class="preset-code">IN</span> &#8377;1 Note Shares Coin Cap</button>
+        <button class="preset-btn" type="button" data-preset="DE|EUR"><span class="preset-code">DE</span> 50-Coin Combined Cap</button>
+        <button class="preset-btn" type="button" data-preset="FR|EUR"><span class="preset-code">FR</span> &euro;1,000 AML Ceiling</button>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Explorer sections">
+      <button class="tab-btn" role="tab" type="button" id="tab-explorer" aria-controls="panel-explorer" aria-selected="true" data-tab="explorer">Jurisdiction Explorer</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-validator" aria-controls="panel-validator" aria-selected="false" data-tab="validator">Cash Payment Validator</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-policies" aria-controls="panel-policies" aria-selected="false" data-tab="policies">G20 &amp; Global Policy Matrix (46)</button>
+    </div>
+
+    <div id="loadError" class="callout callout-err" hidden></div>
+
+    <!-- Tab 1: Jurisdiction Explorer -->
+    <section class="tab-panel" id="panel-explorer" role="tabpanel" aria-labelledby="tab-explorer">
+      <div class="explorer-grid">
+        <aside class="list-pane">
+          <label class="field-label" for="jSearch">Search jurisdiction or currency</label>
+          <input class="input" id="jSearch" type="search" placeholder="e.g. Germany, DE, EUR, HK, &#39321;&#28207;" autocomplete="off">
+          <div class="filter-pills" style="margin-top: 10px;" id="jFilters">
+            <button class="pill-btn active" type="button" data-filter="all">All (259)</button>
+            <button class="pill-btn" type="button" data-filter="policy">Policy (46)</button>
+            <button class="pill-btn" type="button" data-filter="mandatory">Mandatory Cash</button>
+            <button class="pill-btn" type="button" data-filter="aml">AML Cap</button>
+            <button class="pill-btn" type="button" data-filter="inherited">Union Inherited</button>
+          </div>
+          <div class="note-text" id="jCount" style="margin-top: 8px;">Loading dataset&hellip;</div>
+          <div class="list-scroll" id="jList" role="listbox" aria-label="Jurisdictions"></div>
+        </aside>
+
+        <article class="panel" id="jDetail">
+          <div class="empty-state">Loading statutory records&hellip;</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tab 2: Cash Payment Validator -->
+    <section class="tab-panel" id="panel-validator" role="tabpanel" aria-labelledby="tab-validator" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading">Cash Payment Statutory Validator</h2>
+            <p class="section-desc" style="margin-bottom: 0;">
+              Exact fixed-point (<span class="mono">10^6</span> <span class="mono">BigInt</span>) check matching <span class="mono">examples/check_payment.py</span>. Denomination tender limits are evaluated separately from AML/retail cash ceilings.
+            </p>
+          </div>
+        </div>
+
+        <div class="preset-list" style="margin-top: 14px; margin-bottom: 16px;">
+          <button class="preset-btn" type="button" data-scenario="FR_500"><span class="preset-code">FR</span> 10 &times; &euro;500 (&euro;5,000 AML)</button>
+          <button class="preset-btn" type="button" data-scenario="DE_51"><span class="preset-code">DE</span> 51 &times; &euro;1 (coin)</button>
+          <button class="preset-btn" type="button" data-scenario="JP_21"><span class="preset-code">JP</span> 21 &times; &yen;500 (coin)</button>
+          <button class="preset-btn" type="button" data-scenario="HK_101"><span class="preset-code">HK</span> 101 &times; HK$&nbsp;1 (coin)</button>
+          <button class="preset-btn" type="button" data-scenario="IN_1200"><span class="preset-code">IN</span> 1,200 &times; &#8377;1 (note)</button>
+          <button class="preset-btn" type="button" data-scenario="GB_SCT_20"><span class="preset-code">GB-SCT</span> 1 &times; &pound;20 (note)</button>
+        </div>
+
+        <div class="validator-grid">
+          <div class="panel-sub">
+            <div class="form-row">
+              <div>
+                <label class="field-label" for="valJurisdiction">Jurisdiction</label>
+                <select class="select" id="valJurisdiction"></select>
+              </div>
+              <div>
+                <label class="field-label" for="valCurrency">Currency</label>
+                <select class="select" id="valCurrency"></select>
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-top: 8px;">
+              <span class="field-label" style="margin: 0;">Payment items (banknotes &amp; coins)</span>
+              <button class="btn btn-sm" type="button" id="addItemBtn">+ Add Item</button>
+            </div>
+            <div class="item-rows" id="valItems"></div>
+
+            <label class="toggle-line">
+              <input type="checkbox" id="valCirculatingOnly">
+              <span>Circulating only (reject withdrawn or commemorative tender)</span>
+            </label>
+
+            <div style="margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-primary" type="button" id="runValidateBtn">Validate Payment</button>
+              <button class="btn" type="button" id="clearItemsBtn">Clear Items</button>
+            </div>
+          </div>
+
+          <div id="valResult" class="verdict-card">
+            <h3 class="verdict-title">Ready to validate</h3>
+            <p class="section-desc" style="margin: 6px 0 0;">Pick a scenario above or enter denominations, then run validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Policy Matrix -->
+    <section class="tab-panel" id="panel-policies" role="tabpanel" aria-labelledby="tab-policies" hidden>
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h2 class="section-heading">G20 &amp; Global Retail Cash / AML Policy Matrix</h2>
+            <p class="section-desc" style="margin-bottom: 0;">
+              Distinguishes mandatory consumer cash rights, strict <span class="mono">&lt;</span> vs <span class="mono">&le;</span> AML cash ceilings, and <span class="mono">in_force</span> vs <span class="mono">enacted_pending</span> status.
+            </p>
+          </div>
+          <div class="toolbar-group">
+            <input class="input" id="pSearch" type="search" placeholder="Filter economy, code, statute&hellip;" style="width: 240px;">
+            <select class="select" id="pStatus" style="width: 170px;" aria-label="Policy status filter">
+              <option value="all">All Statuses</option>
+              <option value="in_force">In Force</option>
+              <option value="enacted_pending">Enacted (Pending)</option>
+              <option value="mandatory_cap">Has Retail Cap</option>
+              <option value="aml_cap">Has AML Cap</option>
+            </select>
+            <button class="btn btn-primary btn-sm" type="button" id="exportPolicyCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="policyTable">
+            <thead>
+              <tr>
+                <th class="th-sort" data-sort="jurisdiction_code">Code</th>
+                <th class="th-sort" data-sort="jurisdiction_name_en">Jurisdiction</th>
+                <th class="th-sort" data-sort="currency_code">CCY</th>
+                <th class="th-sort" data-sort="retail_cash_mandatory">Retail Rule</th>
+                <th class="th-sort align-right" data-sort="retail_cap">Retail Cap</th>
+                <th class="th-sort align-right" data-sort="aml_cap">AML / Tax Ceiling</th>
+                <th class="th-sort" data-sort="policy_status">Status</th>
+                <th class="th-sort" data-sort="effective_date">Effective</th>
+                <th>Legal Basis</th>
+              </tr>
+            </thead>
+            <tbody id="policyTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="cite-box">
+          <div class="toolbar">
+            <strong style="font-size: 13.5px; font-weight: 600;">Cite This Dataset</strong>
+            <div class="toolbar-group">
+              <button class="btn btn-sm" type="button" id="copyApaBtn">Copy APA</button>
+              <button class="btn btn-sm" type="button" id="copyBibBtn">Copy BibTeX</button>
+              <a class="btn btn-sm" href="https://github.com/86hc-compliance/global-legal-tender-limits" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+            </div>
+          </div>
+          <pre class="cite-pre" id="citePreview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Data licence: <span class="mono">CC-BY-4.0</span>. For informational compliance research only; not legal advice.
+      </div>
+      <div class="footer-links">
+        <a href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a href="https://www.86hc.com/en/open-data" target="_blank" rel="noopener noreferrer">Open Data Hub</a>
+        <a href="https://doi.org/10.5281/zenodo.25626666" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>
+        <a href="https://github.com/86hc-compliance/global-legal-tender-limits" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

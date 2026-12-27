@@ -1,0 +1,14 @@
+{
+  "name": "86hc-swift-mt103-decoder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local browser SWIFT MT103 field decoder, Proforma Invoice wire instruction builder, and Hong Kong FPS/CHATS/SWIFT rail recommender.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

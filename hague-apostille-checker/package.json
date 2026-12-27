@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hague-apostille-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1961 Hague Apostille Route & Legalisation Checker (EN / HK TC) covering HCCH cid=41 contracting parties, China-Appointed Attesting Officer (CAAO) transfer stamps, and consular legalisation.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

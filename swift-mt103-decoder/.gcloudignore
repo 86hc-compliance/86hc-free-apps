@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+*.log
+tests/
+__pycache__/
+!server.js
+!package.json
+!public/
+!public/**

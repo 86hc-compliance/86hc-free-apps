@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hk-cheque-writer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hong Kong Cheque Writer & Amount-in-Words Converter (EN / HK TC) with crossed A/C Payee Only specimen preview, Cap. 19 date checks, and official HKSAR payee presets.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

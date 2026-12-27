@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hk-compliance-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hong Kong Company Compliance Calculator — 2026/27 NNC1 incorporation, Form NAR1 5-tier late fees, two-tiered Profits Tax (Cap. 112), and Share Transfer Stamp Duty (Cap. 117).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,14 @@
+{
+  "name": "86hc-hk-kyb-mcp-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "86HC Hong Kong KYB & MCP Live Playground, 8-platform client configuration generator, and public ecosystem roadmap.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

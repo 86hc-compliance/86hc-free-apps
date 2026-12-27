@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hong Kong Company Compliance Calculator - 86HC</title>
+  <meta name="description" content="Calculate Hong Kong Form NAR1 late filing fees, 2026/27 NNC1 incorporation costs, two-tiered Profits Tax (Cap. 112), and Share Transfer Stamp Duty (Cap. 117).">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img class="brand-mark" src="/favicon.svg" width="32" height="32" alt="86HC">
+        <div class="brand-titles">
+          <div class="brand-title" data-i18n="brandTitle">86HC Compliance Calculator</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">2026/27 HK statutory fees, Profits Tax &amp; Stamp Duty</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="langToggle" type="button">繁體</button>
+        <button class="btn btn-sm hide-mobile" id="copyLinkBtn" type="button" data-i18n="copyLink">Copy Link</button>
+        <button class="btn btn-sm hide-mobile" id="printBtn" type="button" data-i18n="printBtn">Print / PDF</button>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">Hong Kong Company Compliance &amp; Tax Calculator</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Transparent, zero-login calculators anchored to current 2026/27 Hong Kong statutory schedules: Form NAR1 five-tier late penalties (Cap. 622), Business Registration Certificate fees (Cap. 310), two-tiered Profits Tax (Cap. 112), Share Transfer Stamp Duty (Cap. 117), and NNC1 incorporation costs.
+          </p>
+        </div>
+        <div class="hero-pills">
+          <span class="badge mono">FY 2026/27</span>
+          <span class="badge badge-ok" data-i18n="pillZeroLogin">No Sign-In Required</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Calculators">
+      <button class="tab-btn" role="tab" type="button" id="tab-nar1" aria-controls="panel-nar1" aria-selected="true" data-tab="nar1" data-i18n="tabNar1">Form NAR1 &amp; BRC Renewal</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-tax" aria-controls="panel-tax" aria-selected="false" data-tab="tax" data-i18n="tabTax">Profits Tax (Cap. 112)</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-stamp" aria-controls="panel-stamp" aria-selected="false" data-tab="stamp" data-i18n="tabStamp">Share Transfer Stamp Duty</button>
+      <button class="tab-btn" role="tab" type="button" id="tab-inc" aria-controls="panel-inc" aria-selected="false" data-tab="inc" data-i18n="tabInc">2026/27 Incorporation (NNC1)</button>
+    </div>
+
+    <!-- Calculator 1: NAR1 & BRC -->
+    <section class="tab-panel" id="panel-nar1" role="tabpanel" aria-labelledby="tab-nar1">
+      <div class="calc-grid">
+        <div class="panel">
+          <h2 class="section-heading" data-i18n="nar1Heading">Form NAR1 Deadline &amp; Late Fee Tiers</h2>
+          <p class="section-desc" data-i18n="nar1Desc">Private companies must deliver Form NAR1 within 42 days after the return date (Cap. 622 s.662).</p>
+
+          <div class="field">
+            <label class="field-label" for="nar1IncDate" data-i18n="lblIncDate">Incorporation Date (YYYY-MM-DD)</label>
+            <input class="input num" id="nar1IncDate" type="date" value="2024-06-15">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="nar1FileDate" data-i18n="lblFileDate">Planned Filing Date (YYYY-MM-DD)</label>
+            <input class="input num" id="nar1FileDate" type="date">
+          </div>
+
+          <label class="check-line">
+            <input type="checkbox" id="nar1BrcOverdue">
+            <span data-i18n="lblBrcOverdue">Include IRD Business Registration Certificate late penalty (+HK$&nbsp;300 if overdue &gt; 1 month)</span>
+          </label>
+
+          <div class="callout" data-i18n="nar1Note">
+            Reference: Companies Ordinance (Cap. 622) Schedule 1 &amp; Business Registration Ordinance (Cap. 310) FY 2026/27 fee table.
+          </div>
+        </div>
+
+        <div class="summary-panel" id="nar1Summary"></div>
+      </div>
+    </section>
+
+    <!-- Calculator 2: Two-Tiered Profits Tax -->
+    <section class="tab-panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" hidden>
+      <div class="calc-grid">
+        <div class="panel">
+          <h2 class="section-heading" data-i18n="taxHeading">Two-Tiered Profits Tax Estimator</h2>
+          <p class="section-desc" data-i18n="taxDesc">Hong Kong taxes only Hong Kong–sourced assessable profits (Cap. 112 s.14AAC). Zero VAT/GST, capital gains tax, or dividend withholding tax.</p>
+
+          <div class="field">
+            <label class="field-label" for="taxProfit" data-i18n="lblProfit">Assessable Profit (HKD)</label>
+            <input class="input num" id="taxProfit" type="number" min="0" step="50000" value="5000000">
+            <input class="range" id="taxProfitRange" type="range" min="0" max="20000000" step="100000" value="5000000" aria-label="Assessable profit slider">
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="lblEntityType">Entity Type</span>
+            <div class="radio-group" id="taxEntityGroup">
+              <label class="radio-card selected">
+                <input type="radio" name="taxEntity" value="corporation" checked>
+                <span><strong data-i18n="optCorp">Corporation</strong><br><span style="color:var(--text-muted); font-size:12px;">8.25% / 16.5%</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="taxEntity" value="unincorporated">
+                <span><strong data-i18n="optUninc">Unincorporated</strong><br><span style="color:var(--text-muted); font-size:12px;">7.5% / 15%</span></span>
+              </label>
+            </div>
+          </div>
+
+          <label class="check-line">
+            <input type="checkbox" id="taxConnected">
+            <span data-i18n="lblConnected">A connected entity has already elected the two-tiered rate (flat 16.5% / 15%)</span>
+          </label>
+
+          <label class="check-line">
+            <input type="checkbox" id="taxShowUsd">
+            <span data-i18n="lblShowUsd">Show indicative USD equivalent (@ HK$&nbsp;7.80 = USD&nbsp;1)</span>
+          </label>
+        </div>
+
+        <div class="summary-panel" id="taxSummary"></div>
+      </div>
+    </section>
+
+    <!-- Calculator 3: Share Transfer Stamp Duty -->
+    <section class="tab-panel" id="panel-stamp" role="tabpanel" aria-labelledby="tab-stamp" hidden>
+      <div class="calc-grid">
+        <div class="panel">
+          <h2 class="section-heading" data-i18n="stampHeading">Share Transfer Stamp Duty Calculator</h2>
+          <p class="section-desc" data-i18n="stampDesc">Combined 0.2% ad valorem rate effective 2023-11-17 (0.1% buyer + 0.1% seller, rounded up to nearest HK$&nbsp;1 each) plus HK$&nbsp;5 instrument fee.</p>
+
+          <div class="field">
+            <label class="field-label" for="stampConsid" data-i18n="lblConsid">Stated Consideration (HKD)</label>
+            <input class="input num" id="stampConsid" type="number" min="0" step="10000" value="1000000">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="stampNav" data-i18n="lblNav">Company Net Asset Value / NAV (HKD)</label>
+            <input class="input num" id="stampNav" type="number" min="0" step="10000" value="2000000">
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="stampPct" data-i18n="lblPct">Percentage of Shares Transferred (%)</label>
+            <input class="input num" id="stampPct" type="number" min="0.01" max="100" step="1" value="50">
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="lblExecPlace">Execution Location</span>
+            <div class="radio-group" id="stampPlaceGroup">
+              <label class="radio-card selected">
+                <input type="radio" name="stampPlace" value="hk" checked>
+                <span><strong data-i18n="optExecHk">In Hong Kong</strong><br><span style="color:var(--text-muted); font-size:12px;" data-i18n="subExecHk">2 working days</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="stampPlace" value="outside">
+                <span><strong data-i18n="optExecOut">Outside Hong Kong</strong><br><span style="color:var(--text-muted); font-size:12px;" data-i18n="subExecOut">30 days</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-panel" id="stampSummary"></div>
+      </div>
+    </section>
+
+    <!-- Calculator 4: Incorporation Costs -->
+    <section class="tab-panel" id="panel-inc" role="tabpanel" aria-labelledby="tab-inc" hidden>
+      <div class="calc-grid">
+        <div class="panel">
+          <h2 class="section-heading" data-i18n="incHeading">2026/27 Incorporation Cost Breakdown</h2>
+          <p class="section-desc" data-i18n="incDesc">Statutory government fees (Form NNC1 + 1-year Business Registration Certificate + levy) separated cleanly from optional service tiers.</p>
+
+          <div class="field">
+            <span class="field-label" data-i18n="lblChannel">Filing Channel (Companies Registry)</span>
+            <div class="radio-group" id="incChannelGroup">
+              <label class="radio-card selected">
+                <input type="radio" name="incChannel" value="eregistry" checked>
+                <span><strong data-i18n="optEreg">e-Registry (Electronic)</strong><br><span class="num" style="color:var(--text-muted); font-size:12px;">HK$&nbsp;1,545</span></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="incChannel" value="paper">
+                <span><strong data-i18n="optPaper">Paper Filing</strong><br><span class="num" style="color:var(--text-muted); font-size:12px;">HK$&nbsp;1,720</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="lblServiceTier">Optional 86HC Service Tier</span>
+            <div class="tier-list" id="incTierList">
+              <label class="tier-row selected">
+                <span class="tier-row-main"><input type="radio" name="incTier" value="0" checked><strong data-i18n="tierGovOnly">Government Fees Only</strong></span>
+                <span class="num" style="font-weight:500;">HK$&nbsp;0</span>
+              </label>
+              <label class="tier-row">
+                <span class="tier-row-main"><input type="radio" name="incTier" value="600"><strong data-i18n="tierStd">Standard Incorporation</strong></span>
+                <span class="num" style="font-weight:500;">HK$&nbsp;600</span>
+              </label>
+              <label class="tier-row">
+                <span class="tier-row-main"><input type="radio" name="incTier" value="2000"><strong data-i18n="tierGrowth">Growth Package</strong></span>
+                <span class="num" style="font-weight:500;">HK$&nbsp;2,000</span>
+              </label>
+              <label class="tier-row">
+                <span class="tier-row-main"><input type="radio" name="incTier" value="5000"><strong data-i18n="tierExec">Executive Package</strong></span>
+                <span class="num" style="font-weight:500;">HK$&nbsp;5,000</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-panel" id="incSummary"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div id="footerLegal">
+        Published by 86HC (86hc.com) &mdash; operated by HC BUSINESS LIMITED (CR No. <span class="mono">2442486</span> &middot; BRN/UBI: <span class="mono">66820292</span> &middot; Licensed TCSP: <span class="mono">TC006431</span>). Indicative estimates only; confirm final assessments with the Companies Registry or Inland Revenue Department.
+      </div>
+      <div class="footer-links">
+        <a id="fHome" href="https://www.86hc.com/en/" target="_blank" rel="noopener noreferrer">86hc.com</a>
+        <a id="fPricing" href="https://www.86hc.com/en/pricing" target="_blank" rel="noopener noreferrer">Official Fee Schedule</a>
+        <a href="https://www.elegislation.gov.hk/hk/cap622" target="_blank" rel="noopener noreferrer">Cap. 622</a>
+        <a href="https://www.elegislation.gov.hk/hk/cap112" target="_blank" rel="noopener noreferrer">Cap. 112</a>
+        <a href="https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431" target="_blank" rel="noopener noreferrer">Verify TCSP Register</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
